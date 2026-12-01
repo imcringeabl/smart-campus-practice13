@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Open |
+| Status | Closed by PR #1 (merge) |
 | Owner | Kamaliyev Abylaikhan |
 | Labels | `test`, `regression` |
 | Related | #1 |

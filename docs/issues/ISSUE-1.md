@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Open |
+| Status | Closed by PR #1 (merge) |
 | Owner | Kamaliyev Abylaikhan |
 | Labels | `bug`, `ux`, `validation`, `AC6` |
 | Related | #2 |
