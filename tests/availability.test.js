@@ -22,7 +22,7 @@ test("AC2 boundary: exactly 120 minutes accepted, 121 minutes rejected", () => {
   assert.equal(checkAvailability(r101, { start: "16:30", end: "18:30" }, NOW).status, Status.AVAILABLE);
   const r = checkAvailability(r101, { start: "16:30", end: "18:31" }, NOW);
   assert.equal(r.status, Status.INVALID);
-  assert.match(r.message, /Maximum booking length is 120/);
+  assert.match(r.message, /maximum is 120 minutes/);
 });
 
 test("AC3 blocked room is never available, even for a free slot", () => {
