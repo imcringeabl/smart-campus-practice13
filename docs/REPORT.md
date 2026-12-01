@@ -2,7 +2,7 @@
 
 **Project:** Smart Campus Room Availability Checker (fictional data only)
 **Repository:** https://github.com/imcringeabl/smart-campus-practice13 (public)
-**Class:** Tuesday 16:00–19:00 · **Run:** static app, open `index.html` via a local server (see README)
+**Class:** Tuesday 16:00–19:00 · **Live demo:** https://imcringeabl.github.io/smart-campus-practice13/ · **Run locally:** static app, open `index.html` via a local server (see README)
 
 ## Team
 | ID | Name | GitHub | Role | Contribution |
@@ -24,7 +24,7 @@ Review comments on PR #4 were drafted with Claude and checked by the reviewer be
 ## 1. Repository and baseline (Task #01)
 - `README.md` (setup / run / test), `.gitignore` (node_modules, logs, `.env*`, keys).
 - **Baseline commit:** `a342e1f` — "Baseline: import final Smart Campus checker (14 passing tests)".
-- **Final commit on `main`:** _<merge commit of the PR that adds this report>_ (after PR #4: `dc6522a`).
+- **Final commit on `main`:** `45e79ec` — merge of PR #6 (final report); code state after PR #4: `dc6522a`, 31/31 tests pass.
 
 ## 2. Issues (Task #02)
 | # | Title | Owner | Labels | Status |
@@ -40,7 +40,8 @@ Acceptance criteria: `docs/issues/ISSUE-1.md`, `ISSUE-2.md`, `ISSUE-3.md`; board
 |---|---|---|---|---|---|
 | PR #1 | `fix/duration-feedback` | `624ddfa` fix (#1) · `95f301e` tests (#2) · `8d9e988` review fix C3 · `5d56fe3` docs | imcringeabl | author self-check + AI review (merged locally before the team repo existed, see `REVIEW-1.md`) | merged `d2e8b89` |
 | [PR #4](https://github.com/imcringeabl/smart-campus-practice13/pull/4) | `fix/suggested-end-time` | `acd8d7a` tests (#3) · `dc14a3a` fix (#3) · `4205b3d` PR doc | purpeetc | imcringeabl — **Approved** | merged `dc6522a` |
-| [PR #5](https://github.com/imcringeabl/smart-campus-practice13/pull/5) | `docs/board-issue3` | `ec0f8bf` board + review note | imcringeabl | purpeetc — **Approved** | _<merged / open>_ |
+| [PR #5](https://github.com/imcringeabl/smart-campus-practice13/pull/5) | `docs/board-issue3` | `ec0f8bf` board + review note | imcringeabl | purpeetc — **Approved** | merged `fe9b2aa` |
+| [PR #6](https://github.com/imcringeabl/smart-campus-practice13/pull/6) | `docs/final-report` | `5b2e5b7` report · `e3a5928` reviewer edits | purpeetc | imcringeabl | merged `45e79ec` |
 
 All code changes went through a branch and a PR. One docs-only commit (`3e064c3`, REVIEW-1 note) was pushed
 directly to `main`; later docs changes use PRs (#5, and the PR that adds this report).
