@@ -2,7 +2,7 @@
 
 **Project:** Smart Campus Room Availability Checker (fictional data only)
 **Repository:** https://github.com/imcringeabl/smart-campus-practice13 (public)
-**Class:** _<day of week, time>_ · **Live demo:** _<GitHub Pages link — see "Run" in README>_
+**Class:** Tuesday 16:00–19:00 · **Run:** static app, open `index.html` via a local server (see README)
 
 ## Team
 | ID | Name | GitHub | Role | Contribution |
@@ -19,7 +19,7 @@ Roles were rotated: each student authored one change and independently reviewed 
 
 AI output was never accepted unchecked: every AI finding was classified confirmed / unverified / unsupported,
 every change was verified with `npm test`, and approvals and merges were done by a human from their own account.
-Comments drafted with AI are marked as such on GitHub.
+Review comments on PR #4 were drafted with Claude and checked by the reviewer before approving.
 
 ## 1. Repository and baseline (Task #01)
 - `README.md` (setup / run / test), `.gitignore` (node_modules, logs, `.env*`, keys).
