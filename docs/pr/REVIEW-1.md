@@ -3,7 +3,7 @@
 PR #1 was reviewed by its author (Kamaliyev Abylaikhan) with the course checklist, **after** a read-only
 AI review (see AI-REVIEW-1.md), before the teammate joined the repository. Every point was checked against
 the code or a test run. This is an author self-check, not the independent human review required by the task:
-the teammate review is done on PR #2 (author Akimbay Ali, reviewer Kamaliyev Abylaikhan), see Issue #3.
+the team review (team: Kamaliyev Abylaikhan, Akimbay Ali) is done on GitHub PR #4 (author Akimbay Ali, reviewer Kamaliyev Abylaikhan), see Issue #3.
 ## Checklist
 | Check | Result | Evidence |
 |---|---|---|
