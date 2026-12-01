@@ -10,6 +10,9 @@ export const Status = Object.freeze({
 
 const result = (status, message, extra = {}) => ({ status, message, ...extra });
 
+/** minutes since midnight -> "HH:MM" (used only to build feedback text). */
+const toHHMM = (min) => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+
 /** AC1 + AC2: validate a requested time window against the fixed current time. */
 export function validateTimeRange(start, end, now) {
   if (!start || !end) return result(Status.INVALID, "Please enter both start and end time.");
@@ -20,7 +23,14 @@ export function validateTimeRange(start, end, now) {
   if (s < OPEN_MIN || e > CLOSE_MIN) return result(Status.INVALID, "Bookings are only possible between 08:00 and 20:00.");
   if (e <= s) return result(Status.INVALID, "End time must be after start time.");
   if (s < n) return result(Status.INVALID, `Start time cannot be in the past (current time ${now}).`);
-  if (e - s > MAX_DURATION_MIN) return result(Status.INVALID, `Maximum booking length is ${MAX_DURATION_MIN} minutes.`);
+  if (e - s > MAX_DURATION_MIN) {
+    // Issue #1: say what was requested, what the limit is and how to fix it (AC6).
+    return result(
+      Status.INVALID,
+      `Booking is too long: ${e - s} minutes requested, maximum is ${MAX_DURATION_MIN} minutes. ` +
+        `Choose an end time no later than ${toHHMM(s + MAX_DURATION_MIN)}.`
+    );
+  }
   return null; // valid
 }
 
