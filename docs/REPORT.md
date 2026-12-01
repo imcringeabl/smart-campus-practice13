@@ -2,7 +2,7 @@
 
 **Project:** Smart Campus Room Availability Checker (fictional data only)
 **Repository:** https://github.com/imcringeabl/smart-campus-practice13 (public)
-**Class:** Tuesday 16:00–19:00 · **Run:** static app, open `index.html` via a local server (see README)
+**Class:** Tuesday 16:00–19:00 · **Live demo:** https://imcringeabl.github.io/smart-campus-practice13/ · **Run locally:** static app, open `index.html` via a local server (see README)
 
 ## Team
 | ID | Name | GitHub | Role | Contribution |
