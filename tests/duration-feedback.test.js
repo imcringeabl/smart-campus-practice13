@@ -34,7 +34,9 @@ test("DUR-121: 121 minutes is rejected with the improved message", () => {
 
 test("DUR-121 latest end time is computed from the start (other start times)", () => {
   assert.match(check(r101, "17:00", "19:01").message, /121 minutes requested.*no later than 19:00\./);
-  assert.match(check(r101, "10:00", "12:30").message, /150 minutes requested.*no later than 12:00\./);
+  // Issue #3: was 10:00–12:30 -> "no later than 12:00", but 10:00 is booked (Algorithms lecture),
+  // so that case now says "already booked" (tests/suggested-end.test.js). Same check on a free slot:
+  assert.match(check(r101, "16:45", "19:15").message, /150 minutes requested.*no later than 18:45\./);
 });
 
 test("REG: overlap, blocked room and adjacent intervals behave as before", () => {

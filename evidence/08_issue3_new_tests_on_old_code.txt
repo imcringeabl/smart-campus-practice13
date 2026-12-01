@@ -1,0 +1,155 @@
+$ npm test   (new Issue #3 tests on the OLD src/core/availability.js from main 4b796ce)
+
+> smart-campus-practice13@1.0.0 test
+> node --test tests/*.test.js
+
+✔ AC1 valid time: missing, malformed, reversed, past and out-of-hours input is rejected (1.418667ms)
+✔ AC2 boundary: exactly 120 minutes accepted, 121 minutes rejected (0.152041ms)
+✔ AC3 blocked room is never available, even for a free slot (0.053417ms)
+✔ AC4 overlap boundary: touching intervals allowed, overlapping intervals rejected (0.095334ms)
+✔ AC5 booking data is immutable and is not reordered by a check (0.318792ms)
+✔ DUR-0: 0 minutes is rejected (end must be after start) (0.803583ms)
+✔ DUR-120: exactly 120 minutes is still available (0.08975ms)
+✔ DUR-121: 121 minutes is rejected with the improved message (0.071958ms)
+✔ DUR-121 latest end time is computed from the start (other start times) (0.090375ms)
+✔ REG: overlap, blocked room and adjacent intervals behave as before (0.074417ms)
+✔ REG: existing bookings are unchanged after all checks (0.135834ms)
+✔ UI: the improved 121-minute message is shown in the result region (36.727375ms)
+✔ REV-1: a 121-minute request that also overlaps a booking reports the duration error first (0.067ms)
+✔ Catalog: at least four rooms, each with id, name, capacity, equipment, blocked flag and own bookings (0.919375ms)
+✔ F1 capacity boundary: exact capacity included, one more attendee excluded (0.88075ms)
+✔ F2 equipment: room must contain ALL selected items (partial match excluded) (0.130583ms)
+✔ F3 blocked room matching the filters is still never reported as available (0.16575ms)
+✔ F4 no matching rooms yields an empty list; invalid attendee input is detected (0.081667ms)
+✔ F5 availability uses the chosen room's own bookings (same slot, different rooms) (0.143166ms)
+✖ ISS3-1: next booking inside the window -> suggest its start (14:30–16:31, Database lab 15:00) (1.467667ms)
+✖ ISS3-2: same rule for another booking (11:00–13:01, Club meeting 12:30) (0.769709ms)
+✖ ISS3-3: start time itself is booked -> no end time is suggested (0.135167ms)
+✔ ISS3-4: nothing in the way -> Issue #1 message is unchanged (0.086792ms)
+✖ ISS3-5: a booking that ends exactly at the start is not in the way (13:30–15:31, Club meeting ends 13:30) (0.07275ms)
+✖ ISS3-6: following the suggested end time is always available (all free rooms, every 5-minute start) (0.16375ms)
+✔ ISS3-7: blocked room keeps the Issue #1 message (out of scope) (0.070916ms)
+✔ ISS3-8: other validation errors are not rewritten, even when the window is also > 120 min (0.061917ms)
+✔ ISS3-9: booking data is unchanged after all Issue #3 checks (0.10675ms)
+✔ UI-1 filtering, empty state and accessible feedback region (37.295417ms)
+✔ UI-2 room switching refreshes the availability result (F5) and filters drop a stale selection (14.165458ms)
+✔ UI-3 submit path shows validation errors from the shared rules (AC1/AC2/AC6) (4.7215ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 26
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 426.708459
+
+✖ failing tests:
+
+test at tests/suggested-end.test.js:13:1
+✖ ISS3-1: next booking inside the window -> suggest its start (14:30–16:31, Database lab 15:00) (1.467667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 16:30.'
+  - 'Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 15:00 ("Database lab" starts then).'
+  
+      at TestContext.<anonymous> (file:///Users/aliakimbaj/Downloads/smart-campus-practice13/tests/suggested-end.test.js:16:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 16:30.',
+    expected: 'Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 15:00 ("Database lab" starts then).',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/suggested-end.test.js:23:1
+✖ ISS3-2: same rule for another booking (11:00–13:01, Club meeting 12:30) (0.769709ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /no later than 12:30 \("Club meeting" starts then\)\.$/. Input:
+  
+  'Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 13:00.'
+  
+      at TestContext.<anonymous> (file:///Users/aliakimbaj/Downloads/smart-campus-practice13/tests/suggested-end.test.js:25:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 13:00.',
+    expected: /no later than 12:30 \("Club meeting" starts then\)\.$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/suggested-end.test.js:29:1
+✖ ISS3-3: start time itself is booked -> no end time is suggested (0.135167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 12:30.'
+  - 'Booking is too long: 121 minutes requested, maximum is 120 minutes. 10:30 is already booked ("Algorithms lecture" 10:00–11:00). Choose another start time.'
+  
+      at TestContext.<anonymous> (file:///Users/aliakimbaj/Downloads/smart-campus-practice13/tests/suggested-end.test.js:32:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 12:30.',
+    expected: 'Booking is too long: 121 minutes requested, maximum is 120 minutes. 10:30 is already booked ("Algorithms lecture" 10:00–11:00). Choose another start time.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/suggested-end.test.js:46:1
+✖ ISS3-5: a booking that ends exactly at the start is not in the way (13:30–15:31, Club meeting ends 13:30) (0.07275ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /no later than 15:00 \("Database lab" starts then\)\./. Input:
+  
+  'Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 15:30.'
+  
+      at TestContext.<anonymous> (file:///Users/aliakimbaj/Downloads/smart-campus-practice13/tests/suggested-end.test.js:49:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 15:30.',
+    expected: /no later than 15:00 \("Database lab" starts then\)\./,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/suggested-end.test.js:53:1
+✖ ISS3-6: following the suggested end time is always available (all free rooms, every 5-minute start) (0.16375ms)
+  AssertionError [ERR_ASSERTION]: R101 09:30-11:30: Not available: overlaps with "Algorithms lecture" (10:00–11:00).
+  + actual - expected
+  
+  + 'conflict'
+  - 'available'
+  
+      at TestContext.<anonymous> (file:///Users/aliakimbaj/Downloads/smart-campus-practice13/tests/suggested-end.test.js:67:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'conflict',
+    expected: 'available',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

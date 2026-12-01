@@ -1,0 +1,53 @@
+$ npm test   (branch fix/suggested-end-time after the fix)
+
+> smart-campus-practice13@1.0.0 test
+> node --test tests/*.test.js
+
+✔ AC1 valid time: missing, malformed, reversed, past and out-of-hours input is rejected (0.766125ms)
+✔ AC2 boundary: exactly 120 minutes accepted, 121 minutes rejected (0.15825ms)
+✔ AC3 blocked room is never available, even for a free slot (0.048959ms)
+✔ AC4 overlap boundary: touching intervals allowed, overlapping intervals rejected (0.088792ms)
+✔ AC5 booking data is immutable and is not reordered by a check (0.255959ms)
+✔ DUR-0: 0 minutes is rejected (end must be after start) (0.73325ms)
+✔ DUR-120: exactly 120 minutes is still available (0.077875ms)
+✔ DUR-121: 121 minutes is rejected with the improved message (0.06525ms)
+✔ DUR-121 latest end time is computed from the start (other start times) (0.10175ms)
+✔ REG: overlap, blocked room and adjacent intervals behave as before (0.069542ms)
+✔ REG: existing bookings are unchanged after all checks (0.153208ms)
+✔ UI: the improved 121-minute message is shown in the result region (36.310166ms)
+✔ REV-1: a 121-minute request that also overlaps a booking reports the duration error first (0.071791ms)
+✔ Catalog: at least four rooms, each with id, name, capacity, equipment, blocked flag and own bookings (0.676292ms)
+✔ F1 capacity boundary: exact capacity included, one more attendee excluded (0.637208ms)
+✔ F2 equipment: room must contain ALL selected items (partial match excluded) (0.107ms)
+✔ F3 blocked room matching the filters is still never reported as available (0.146917ms)
+✔ F4 no matching rooms yields an empty list; invalid attendee input is detected (0.072125ms)
+✔ F5 availability uses the chosen room's own bookings (same slot, different rooms) (0.130709ms)
+✔ ISS3-1: next booking inside the window -> suggest its start (14:30–16:31, Database lab 15:00) (0.886416ms)
+✔ ISS3-2: same rule for another booking (11:00–13:01, Club meeting 12:30) (0.150375ms)
+✔ ISS3-3: start time itself is booked -> no end time is suggested (0.068375ms)
+✔ ISS3-4: nothing in the way -> Issue #1 message is unchanged (0.054ms)
+✔ ISS3-5: a booking that ends exactly at the start is not in the way (13:30–15:31, Club meeting ends 13:30) (0.07025ms)
+✔ ISS3-6: following the suggested end time is always available (all free rooms, every 5-minute start) (2.2205ms)
+✔ ISS3-7: blocked room keeps the Issue #1 message (out of scope) (0.067958ms)
+✔ ISS3-8: other validation errors are not rewritten, even when the window is also > 120 min (0.066542ms)
+✔ ISS3-9: booking data is unchanged after all Issue #3 checks (0.126458ms)
+✔ UI-1 filtering, empty state and accessible feedback region (39.489625ms)
+✔ UI-2 room switching refreshes the availability result (F5) and filters drop a stale selection (10.388167ms)
+✔ UI-3 submit path shows validation errors from the shared rules (AC1/AC2/AC6) (4.767375ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 264.31525
+
+$ follow the suggestion after the fix (R101, now 09:30)
+14:30-16:31 -> Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 15:00 ("Database lab" starts then).
+14:30-15:00 -> Available! Room 101 (Main Building) is free from 14:30 to 15:00.
+11:00-13:01 -> Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 12:30 ("Club meeting" starts then).
+11:00-12:30 -> Available! Room 101 (Main Building) is free from 11:00 to 12:30.
+10:30-12:31 -> Booking is too long: 121 minutes requested, maximum is 120 minutes. 10:30 is already booked ("Algorithms lecture" 10:00–11:00). Choose another start time.
+16:30-18:31 -> Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 18:30.
+16:30-18:30 -> Available! Room 101 (Main Building) is free from 16:30 to 18:30.

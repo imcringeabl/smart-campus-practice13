@@ -13,6 +13,14 @@ const result = (status, message, extra = {}) => ({ status, message, ...extra });
 /** minutes since midnight -> "HH:MM" (used only to build feedback text). */
 const toHHMM = (min) => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 
+/** Issue #1: ">120 minutes" feedback = what was requested + the limit + how to fix it (`hint`). */
+const tooLong = (requested, hint) =>
+  result(
+    Status.INVALID,
+    `Booking is too long: ${requested} minutes requested, maximum is ${MAX_DURATION_MIN} minutes. ${hint}`,
+    { reason: "too_long" }
+  );
+
 /** AC1 + AC2: validate a requested time window against the fixed current time. */
 export function validateTimeRange(start, end, now) {
   if (!start || !end) return result(Status.INVALID, "Please enter both start and end time.");
@@ -25,13 +33,24 @@ export function validateTimeRange(start, end, now) {
   if (s < n) return result(Status.INVALID, `Start time cannot be in the past (current time ${now}).`);
   if (e - s > MAX_DURATION_MIN) {
     // Issue #1: say what was requested, what the limit is and how to fix it (AC6).
-    return result(
-      Status.INVALID,
-      `Booking is too long: ${e - s} minutes requested, maximum is ${MAX_DURATION_MIN} minutes. ` +
-        `Choose an end time no later than ${toHHMM(s + MAX_DURATION_MIN)}.`
-    );
+    return tooLong(e - s, `Choose an end time no later than ${toHHMM(s + MAX_DURATION_MIN)}.`);
   }
   return null; // valid
+}
+
+/**
+ * Issue #3: the latest end suggested for a >120-minute request must not run into a booking
+ * of this room. Only the hint text changes; the status stays INVALID (AC2 still wins over AC3).
+ */
+function adviseFreeEnd(room, start, end, invalid) {
+  if (invalid.reason !== "too_long" || room.blocked) return invalid; // blocked: next try says "blocked"
+  const s = toMinutes(start);
+  const requested = toMinutes(end) - s;
+  const [first] = findConflicts(room, start, toHHMM(s + MAX_DURATION_MIN));
+  if (!first) return invalid; // nothing in the way: Issue #1 message unchanged
+  return toMinutes(first.start) > s
+    ? tooLong(requested, `Choose an end time no later than ${first.start} ("${first.title}" starts then).`)
+    : tooLong(requested, `${start} is already booked ("${first.title}" ${first.start}–${first.end}). Choose another start time.`);
 }
 
 /** Bookings of ONE room that overlap the requested window, ordered by start (non-mutating). */
@@ -48,7 +67,7 @@ export function findConflicts(room, start, end) {
 export function checkAvailability(room, { start, end }, now) {
   if (!room) return result(Status.INVALID, "Please select a room first.");
   const invalid = validateTimeRange(start, end, now);
-  if (invalid) return invalid;
+  if (invalid) return adviseFreeEnd(room, start, end, invalid);
   if (room.blocked) return result(Status.BLOCKED, `${room.name} is blocked and cannot be booked.`);
   const conflicts = findConflicts(room, start, end);
   if (conflicts.length) {
