@@ -1,0 +1,43 @@
+$ npm test   (main @ 4b796ce, before Issue #3)
+
+> smart-campus-practice13@1.0.0 test
+> node --test tests/*.test.js
+
+✔ AC1 valid time: missing, malformed, reversed, past and out-of-hours input is rejected (1.00175ms)
+✔ AC2 boundary: exactly 120 minutes accepted, 121 minutes rejected (0.131458ms)
+✔ AC3 blocked room is never available, even for a free slot (0.04875ms)
+✔ AC4 overlap boundary: touching intervals allowed, overlapping intervals rejected (0.090583ms)
+✔ AC5 booking data is immutable and is not reordered by a check (0.336625ms)
+✔ DUR-0: 0 minutes is rejected (end must be after start) (0.794292ms)
+✔ DUR-120: exactly 120 minutes is still available (0.088125ms)
+✔ DUR-121: 121 minutes is rejected with the improved message (0.072208ms)
+✔ DUR-121 latest end time is computed from the start (other start times) (0.091ms)
+✔ REG: overlap, blocked room and adjacent intervals behave as before (0.0755ms)
+✔ REG: existing bookings are unchanged after all checks (0.138834ms)
+✔ UI: the improved 121-minute message is shown in the result region (35.946667ms)
+✔ REV-1: a 121-minute request that also overlaps a booking reports the duration error first (0.068458ms)
+✔ Catalog: at least four rooms, each with id, name, capacity, equipment, blocked flag and own bookings (0.7985ms)
+✔ F1 capacity boundary: exact capacity included, one more attendee excluded (0.692417ms)
+✔ F2 equipment: room must contain ALL selected items (partial match excluded) (0.115458ms)
+✔ F3 blocked room matching the filters is still never reported as available (0.357333ms)
+✔ F4 no matching rooms yields an empty list; invalid attendee input is detected (0.091583ms)
+✔ F5 availability uses the chosen room's own bookings (same slot, different rooms) (0.143166ms)
+✔ UI-1 filtering, empty state and accessible feedback region (36.377708ms)
+✔ UI-2 room switching refreshes the availability result (F5) and filters drop a stale selection (10.888042ms)
+✔ UI-3 submit path shows validation errors from the shared rules (AC1/AC2/AC6) (5.142416ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 345.365959
+
+$ reproduce C2: follow the suggested end time (R101, now 09:30)
+14:30-16:31 -> Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 16:30.
+14:30-16:30 -> Not available: overlaps with "Database lab" (15:00–16:30).
+11:00-13:01 -> Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 13:00.
+11:00-13:00 -> Not available: overlaps with "Club meeting" (12:30–13:30).
+10:30-12:31 -> Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 12:30.
+10:30-12:30 -> Not available: overlaps with "Algorithms lecture" (10:00–11:00).
