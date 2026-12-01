@@ -1,0 +1,26 @@
+
+> smart-campus-practice13@1.0.0 test
+> node --test tests/*.test.js
+
+✔ AC1 valid time: missing, malformed, reversed, past and out-of-hours input is rejected (2.7892ms)
+✔ AC2 boundary: exactly 120 minutes accepted, 121 minutes rejected (0.409ms)
+✔ AC3 blocked room is never available, even for a free slot (0.2029ms)
+✔ AC4 overlap boundary: touching intervals allowed, overlapping intervals rejected (0.3169ms)
+✔ AC5 booking data is immutable and is not reordered by a check (1.0661ms)
+✔ Catalog: at least four rooms, each with id, name, capacity, equipment, blocked flag and own bookings (2.0984ms)
+✔ F1 capacity boundary: exact capacity included, one more attendee excluded (2.067ms)
+✔ F2 equipment: room must contain ALL selected items (partial match excluded) (0.5498ms)
+✔ F3 blocked room matching the filters is still never reported as available (0.7719ms)
+✔ F4 no matching rooms yields an empty list; invalid attendee input is detected (0.3947ms)
+✔ F5 availability uses the chosen room's own bookings (same slot, different rooms) (0.6844ms)
+✔ UI-1 filtering, empty state and accessible feedback region (128.0004ms)
+✔ UI-2 room switching refreshes the availability result (F5) and filters drop a stale selection (51.5736ms)
+✔ UI-3 submit path shows validation errors from the shared rules (AC1/AC2/AC6) (19.1625ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1885.2406

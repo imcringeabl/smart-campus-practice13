@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Campus – Room Availability</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="layout">
+    <header>
+      <h1>Smart Campus Room Availability</h1>
+      <p class="muted">Current time: <strong id="nowLabel"></strong> · fictional data</p>
+    </header>
+
+    <section class="panel" aria-labelledby="reqTitle">
+      <h2 id="reqTitle">1. Requirements</h2>
+      <label class="field">Attendees
+        <input type="number" id="attendees" min="1" step="1" value="1" inputmode="numeric">
+      </label>
+      <fieldset>
+        <legend>Required equipment</legend>
+        <div id="equipment" class="chips"></div>
+      </fieldset>
+    </section>
+
+    <section class="panel" aria-labelledby="roomsTitle">
+      <h2 id="roomsTitle">2. Choose a room <span id="roomCount" class="muted small"></span></h2>
+      <div id="roomList" class="rooms" role="radiogroup" aria-labelledby="roomsTitle"></div>
+      <p id="emptyState" class="empty" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="timeTitle">
+      <h2 id="timeTitle">3. Check a time slot</h2>
+      <p class="muted">Selected room: <strong id="selectedRoomName">—</strong></p>
+      <form id="checkForm">
+        <label class="field">Start <input type="time" id="start"></label>
+        <label class="field">End <input type="time" id="end"></label>
+        <button type="submit" id="checkBtn">Check availability</button>
+      </form>
+      <div id="result" class="result" role="status" aria-live="polite"></div>
+      <h3>Bookings today</h3>
+      <ul id="bookingList" class="bookings"></ul>
+    </section>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

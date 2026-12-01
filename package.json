@@ -1,0 +1,13 @@
+{
+  "name": "smart-campus-practice13",
+  "version": "1.0.0",
+  "description": "Smart Campus Room Availability Checker - SE Practice #13 (team workflow)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "npx --yes serve ."
+  },
+  "author": "Kamaliyev Abylaikhan",
+  "license": "ISC",
+  "devDependencies": { "jsdom": "^24.1.3" }
+}

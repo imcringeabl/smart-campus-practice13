@@ -1,0 +1,38 @@
+:root { --bg:#f4f6f8; --card:#fff; --ink:#1d2733; --muted:#6b7785; --line:#dde3ea; --accent:#2563eb; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; background: var(--bg); margin: 0; padding: 16px; color: var(--ink); }
+.layout { max-width: 980px; margin: 0 auto; display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+header { grid-column: 1 / -1; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; }
+h2 { font-size: 1.05rem; margin: 0 0 12px; }
+h3 { font-size: .95rem; margin: 20px 0 8px; }
+.muted { color: var(--muted); }
+.small { font-size: .8rem; font-weight: 400; }
+.panel { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+.panel:nth-of-type(3) { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+input, button { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid #c9d1da; }
+button { background: var(--accent); color: #fff; border: none; cursor: pointer; }
+fieldset { border: none; padding: 0; margin: 14px 0 0; }
+legend { font-size: .9rem; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: .85rem; cursor: pointer; }
+.rooms { display: grid; gap: 8px; }
+.room { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer; }
+.room.selected { border-color: var(--accent); background: #eef3ff; }
+.room.blocked { opacity: .75; }
+.room-body { display: flex; flex-direction: column; flex: 1; font-size: .9rem; }
+.badge { background: #fdeaea; color: #9b1c1c; font-size: .75rem; padding: 2px 8px; border-radius: 999px; }
+.empty { background: #f1f4f8; border: 1px dashed #b8c2cd; border-radius: 10px; padding: 14px; color: var(--muted); }
+form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.result { margin-top: 16px; padding: 12px; border-radius: 8px; }
+.result:empty { display: none; }
+.result.ok { background: #e7f6ec; color: #17603a; }
+.result.warn { background: #fff4e0; color: #8a5300; }
+.result.error { background: #fdeaea; color: #9b1c1c; }
+.result.info { background: #eef3ff; color: #1e3a8a; }
+.bookings { padding-left: 18px; margin: 0; }
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  form { flex-direction: column; align-items: stretch; }
+}
