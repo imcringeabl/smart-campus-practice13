@@ -1,0 +1,82 @@
+✔ DUR-0: 0 minutes is rejected (end must be after start) (1.2915ms)
+✔ DUR-120: exactly 120 minutes is still available (0.2394ms)
+✖ DUR-121: 121 minutes is rejected with the improved message (1.1279ms)
+✖ DUR-121 latest end time is computed from the start (other start times) (0.302ms)
+✔ REG: overlap, blocked room and adjacent intervals behave as before (0.2072ms)
+✔ REG: existing bookings are unchanged after all checks (0.409ms)
+✖ UI: the improved 121-minute message is shown in the result region (89.172ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 4
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1203.7355
+
+✖ failing tests:
+
+test at tests\duration-feedback.test.js:26:1
+✖ DUR-121: 121 minutes is rejected with the improved message (1.1279ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Maximum booking length is 120 minutes.'
+  - 'Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 18:30.'
+  
+      at TestContext.<anonymous> (file:///C:/Users/agira/OneDrive/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B/practice13/smart-campus-practice13/tests/duration-feedback.test.js:29:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Maximum booking length is 120 minutes.',
+    expected: 'Booking is too long: 121 minutes requested, maximum is 120 minutes. Choose an end time no later than 18:30.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\duration-feedback.test.js:35:1
+✖ DUR-121 latest end time is computed from the start (other start times) (0.302ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /121 minutes requested.*no later than 19:00\./. Input:
+  
+  'Maximum booking length is 120 minutes.'
+  
+      at TestContext.<anonymous> (file:///C:/Users/agira/OneDrive/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B/practice13/smart-campus-practice13/tests/duration-feedback.test.js:36:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Maximum booking length is 120 minutes.',
+    expected: /121 minutes requested.*no later than 19:00\./,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\duration-feedback.test.js:56:1
+✖ UI: the improved 121-minute message is shown in the result region (89.172ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /121 minutes requested, maximum is 120 minutes/. Input:
+  
+  'Maximum booking length is 120 minutes.'
+  
+      at TestContext.<anonymous> (file:///C:/Users/agira/OneDrive/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B/practice13/smart-campus-practice13/tests/duration-feedback.test.js:69:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Maximum booking length is 120 minutes.',
+    expected: /121 minutes requested, maximum is 120 minutes/,
+    operator: 'match',
+    diff: 'simple'
+  }
