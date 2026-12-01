@@ -1,8 +1,9 @@
 # Review of PR #1
 
-Solo project: there is no teammate reviewer, so this is the author's own checklist review done
-**after** a read-only AI review (see AI-REVIEW-1.md). Every point was checked against the code or a test run.
-
+PR #1 was reviewed by its author (Kamaliyev Abylaikhan) with the course checklist, **after** a read-only
+AI review (see AI-REVIEW-1.md), before the teammate joined the repository. Every point was checked against
+the code or a test run. This is an author self-check, not the independent human review required by the task:
+the teammate review is done on PR #2 (author Akimbay Ali, reviewer Kamaliyev Abylaikhan), see Issue #3.
 ## Checklist
 | Check | Result | Evidence |
 |---|---|---|
