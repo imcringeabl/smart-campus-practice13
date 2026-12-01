@@ -68,3 +68,11 @@ test("UI: the improved 121-minute message is shown in the result region", () => 
   assert.equal(res.dataset.status, "invalid");
   assert.match(res.textContent, /121 minutes requested, maximum is 120 minutes/);
 });
+
+test("REV-1: a 121-minute request that also overlaps a booking reports the duration error first", () => {
+  // added after review comment C3: validation (AC2) runs before the overlap rule (AC3)
+  const r = check(r101, "14:30", "16:31"); // overlaps "Database lab" 15:00–16:30
+  assert.equal(r.status, Status.INVALID);
+  assert.match(r.message, /121 minutes requested/);
+  assert.equal(r.conflicts, undefined);
+});
